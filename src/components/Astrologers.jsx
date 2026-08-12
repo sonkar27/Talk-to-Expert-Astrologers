@@ -8,10 +8,20 @@ const Astrologers = () => {
   const [astrologers, setAstrologers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [isTablet, setIsTablet] = useState(window.innerWidth < 1024);
 
   useEffect(() => {
     console.log("Astrologers component mounted. Fetching data...");
     fetchAstrologers();
+
+    // Handle window resize for responsive design
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+      setIsTablet(window.innerWidth < 1024);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   const fetchAstrologers = async () => {
@@ -55,13 +65,13 @@ const Astrologers = () => {
     <div style={{ 
       backgroundColor: '#1a1b3a', 
       color: 'white', 
-      padding: '60px 20px', 
+      padding: isMobile ? '40px 15px' : '60px 20px', 
       minHeight: '400px',
       width: '100%'
     }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'center' }}>
         <h2 style={{ 
-          fontSize: '3rem', 
+          fontSize: isMobile ? '1.8rem' : '3rem', 
           fontWeight: 'bold', 
           marginBottom: '3rem',
           color: '#fbbf24'
@@ -108,8 +118,8 @@ const Astrologers = () => {
 
         {!loading && !error && astrologers.length > 0 && (
           <div style={{ 
-            display: 'flex',
-            overflowX: 'auto',
+            display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr' : (isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)'),
             gap: '30px',
             marginBottom: '40px',
             padding: '20px 0'
@@ -122,9 +132,9 @@ const Astrologers = () => {
                   padding: '30px',
                   borderRadius: '12px',
                   textAlign: 'center',
-                  minWidth: '350px',
                   display: 'flex',
-                  flexDirection: 'column'
+                  flexDirection: 'column',
+                  height: '100%'
                 }}
               >
                 <div style={{ marginBottom: '20px' }}>
@@ -132,8 +142,8 @@ const Astrologers = () => {
                     src={astrologer.image_url || `https://picsum.photos/seed/astrologer${astrologer.id}/150`} 
                     alt={astrologer.name} 
                     style={{
-                      width: '120px',
-                      height: '120px',
+                      width: isMobile ? '100px' : '120px',
+                      height: isMobile ? '100px' : '120px',
                       borderRadius: '50%',
                       objectFit: 'cover',
                       margin: '0 auto',
@@ -144,7 +154,7 @@ const Astrologers = () => {
                 
                 <div style={{ flex: 1 }}>
                   <h3 style={{ 
-                    fontSize: '1.5rem', 
+                    fontSize: isMobile ? '1.2rem' : '1.5rem', 
                     fontWeight: 'bold', 
                     marginBottom: '10px', 
                     color: 'white' 
@@ -154,12 +164,12 @@ const Astrologers = () => {
                   <p style={{ 
                     color: '#fbbf24', 
                     marginBottom: '15px', 
-                    fontSize: '1rem' 
+                    fontSize: isMobile ? '0.9rem' : '1rem' 
                   }}>
                     {astrologer.expertise}
                   </p>
                   
-                  <div style={{ marginBottom: '20px', fontSize: '0.9rem' }}>
+                  <div style={{ marginBottom: '20px', fontSize: isMobile ? '0.8rem' : '0.9rem' }}>
                     <p style={{ color: '#d1d5db', marginBottom: '5px' }}>
                       Experience: {astrologer.experience_years} years
                     </p>
@@ -176,7 +186,7 @@ const Astrologers = () => {
                   
                   {astrologer.bio && (
                     <p style={{ 
-                      fontSize: '0.9rem', 
+                      fontSize: isMobile ? '0.8rem' : '0.9rem', 
                       color: '#d1d5db', 
                       marginBottom: '20px',
                       lineHeight: '1.4'
@@ -190,12 +200,12 @@ const Astrologers = () => {
                     style={{
                       backgroundColor: '#fbbf24',
                       color: '#1a1b3a',
-                      padding: '12px 24px',
+                      padding: isMobile ? '10px 20px' : '12px 24px',
                       borderRadius: '8px',
                       textDecoration: 'none',
                       display: 'inline-block',
                       fontWeight: 'bold',
-                      fontSize: '1rem',
+                      fontSize: isMobile ? '0.9rem' : '1rem',
                       marginTop: 'auto'
                     }}
                   >
@@ -220,7 +230,7 @@ const Astrologers = () => {
             <p style={{ 
               color: '#d1d5db', 
               marginBottom: '20px', 
-              fontSize: '1rem' 
+              fontSize: isMobile ? '1rem' : '1.1rem' 
             }}>
               Ready to start your astrological journey?
             </p>
@@ -229,11 +239,11 @@ const Astrologers = () => {
               style={{
                 background: 'linear-gradient(to right, #fbbf24, #8b5cf6)',
                 color: '#1a1b3a',
-                padding: '15px 30px',
+                padding: isMobile ? '12px 24px' : '15px 30px',
                 borderRadius: '12px',
                 textDecoration: 'none',
                 fontWeight: 'bold',
-                fontSize: '1.1rem',
+                fontSize: isMobile ? '1rem' : '1.1rem',
                 display: 'inline-block'
               }}
             >
