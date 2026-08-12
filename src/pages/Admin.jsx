@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+/* eslint-disable no-console */
 import { FaPlus, FaEdit, FaTrash, FaSave, FaTimes, FaUsers, FaChartBar } from 'react-icons/fa';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -9,7 +9,6 @@ import { astrologersAPI } from '../services/apiService';
 
 
 const Admin = () => {
-  const navigate = useNavigate();
   const [astrologers, setAstrologers] = useState([]);
   const [newAstrologer, setNewAstrologer] = useState({ 
     name: '', 

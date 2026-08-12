@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import path from 'path';
@@ -50,7 +51,7 @@ async function createTables() {
     await db.exec(`ALTER TABLE users ADD COLUMN role TEXT DEFAULT 'user'`);
   } catch (error) {
     // Column might already exist, ignore error
-  };
+  }
 
   // Astrologers table
   await db.exec(`

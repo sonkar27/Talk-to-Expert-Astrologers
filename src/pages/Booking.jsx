@@ -4,6 +4,7 @@ import BookSession from '../components/BookSession';
 import BackButton from '../components/BackButton';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+/* eslint-disable no-console */
 
 const astrologers = [
   {
@@ -36,6 +37,7 @@ const Booking = () => {
   const { astrologerId } = useParams();
   const [selectedService, setSelectedService] = useState(null);
   const astrologer = astrologers.find(a => a.id === astrologerId);
+/* eslint-disable no-console */
 
   useEffect(() => {
     // Get selected service from localStorage if available

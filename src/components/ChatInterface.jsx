@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import React, { useState, useEffect, useRef } from 'react';
 import { io } from 'socket.io-client';
 import { chatAPI, aiAPI } from '../services/apiService';
@@ -15,62 +16,61 @@ const ChatInterface = ({ bookingId, astrologerName, onClose }) => {
   const currentUser = JSON.parse(localStorage.getItem('user'));
 
   useEffect(() => {
-    initializeChat();
-    return () => {
-      if (socket) {
-        socket.disconnect();
+    let newSocket;
+    const initialize = async () => {
+      try {
+        setLoading(true);
+        const response = await chatAPI.getMessages(bookingId);
+        setMessages(response.messages);
+
+        newSocket = io('http://localhost:3001');
+        setSocket(newSocket);
+
+        newSocket.on('connect', () => {
+          setIsConnected(true);
+          console.log('Connected to chat server');
+          newSocket.emit('join-chat', {
+            userId: currentUser.id,
+            astrologerId: bookingId.split('_')[1]
+          });
+        });
+
+        newSocket.on('disconnect', () => {
+          setIsConnected(false);
+          console.log('Disconnected from chat server');
+        });
+
+        newSocket.on('new-message', (message) => {
+          setMessages(prev => [...prev, message]);
+        });
+
+        newSocket.on('connect_error', (error) => {
+          console.error('Socket connection error:', error);
+          setError('Failed to connect to chat server');
+        });
+
+      } catch (error) {
+        console.error('Error initializing chat:', error);
+        setError('Failed to load chat messages');
+      } finally {
+        setLoading(false);
       }
     };
-  }, [bookingId]);
+
+    initialize();
+
+    return () => {
+      if (newSocket) {
+        newSocket.disconnect();
+      }
+    };
+  }, [bookingId, currentUser?.id]);
 
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
 
-  const initializeChat = async () => {
-    try {
-      setLoading(true);
-      
-      // Load existing messages
-      const response = await chatAPI.getMessages(bookingId);
-      setMessages(response.messages);
-
-      // Initialize Socket.io connection
-      const newSocket = io('http://localhost:3001');
-      setSocket(newSocket);
-
-      newSocket.on('connect', () => {
-        setIsConnected(true);
-        console.log('Connected to chat server');
-        
-        // Join the chat room
-        newSocket.emit('join-chat', {
-          userId: currentUser.id,
-          astrologerId: bookingId.split('_')[1] // Extract astrologer ID from booking
-        });
-      });
-
-      newSocket.on('disconnect', () => {
-        setIsConnected(false);
-        console.log('Disconnected from chat server');
-      });
-
-      newSocket.on('new-message', (message) => {
-        setMessages(prev => [...prev, message]);
-      });
-
-      newSocket.on('connect_error', (error) => {
-        console.error('Socket connection error:', error);
-        setError('Failed to connect to chat server');
-      });
-
-    } catch (error) {
-      console.error('Error initializing chat:', error);
-      setError('Failed to load chat messages');
-    } finally {
-      setLoading(false);
-    }
-  };
+  
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

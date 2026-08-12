@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaStar, FaUsers, FaShieldAlt, FaClock, FaArrowDown, FaPlay, FaStar as FaSparkles, FaHeart, FaGem } from 'react-icons/fa';
 import Navbar from '../components/Navbar';
@@ -10,20 +10,9 @@ import Pricing from '../components/Pricing';
 import Contact from '../components/Contact';
 
 const Home = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
   useEffect(() => {
     // Smooth scroll to top when component mounts
     window.scrollTo(0, 0);
-
-    // Mouse move handler for parallax effects
-    const handleMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
   const scrollToSection = (sectionId) => {

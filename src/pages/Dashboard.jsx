@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { FaCalendar, FaComments, FaDollarSign, FaStar, FaUser, FaClock } from 'react-icons/fa';
 import { authAPI, usersAPI } from '../services/apiService';
+/* eslint-disable no-console */
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import BackButton from '../components/BackButton';

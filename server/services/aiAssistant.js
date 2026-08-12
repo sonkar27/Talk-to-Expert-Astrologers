@@ -120,7 +120,7 @@ export class AIAssistant {
   }
 
   // Process user message and generate AI response
-  async processMessage(message, userId = null) {
+  async processMessage(message) {
     const normalizedMessage = message.toLowerCase().trim();
     
     // Handle greetings
@@ -134,7 +134,7 @@ export class AIAssistant {
     }
 
     // Find matching response category
-    for (const [category, data] of Object.entries(this.responses)) {
+    for (const [, data] of Object.entries(this.responses)) {
       for (const pattern of data.patterns) {
         if (pattern.test(message)) {
           return this.getRandomResponse(data.responses);

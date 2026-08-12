@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import express from 'express';
 import Stripe from 'stripe';
 import { getDatabase } from '../database/init.js';

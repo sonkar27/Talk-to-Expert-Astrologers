@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { astrologersAPI } from '../services/apiService';
 
+/* eslint-disable no-console */
+
 const Astrologers = () => {
   const [astrologers, setAstrologers] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 
-const TimeSlotPicker = ({ onSelectDateTime, astrologerId, selectedDate }) => {
+const TimeSlotPicker = ({ onSelectDateTime, astrologerId }) => {
+  const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState(null);
   const [availableSlots, setAvailableSlots] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading] = useState(false);
 
   // Generate time slots from 9 AM to 9 PM
   const generateTimeSlots = () => {
@@ -22,15 +23,12 @@ const TimeSlotPicker = ({ onSelectDateTime, astrologerId, selectedDate }) => {
       // For now, we'll simulate available slots
       setAvailableSlots(generateTimeSlots().filter(() => Math.random() > 0.3));
     }
-  }, [selectedDate, astrologerId]);
+  }, [selectedDate, astrologerId, onSelectDateTime]);
 
   const handleDateChange = (date) => {
+    setSelectedDate(date);
     setSelectedTime(null);
     onSelectDateTime(null);
-    // Trigger parent component to update selected date
-    if (onSelectDateTime) {
-      onSelectDateTime(null);
-    }
   };
 
   const handleTimeSelect = (time) => {

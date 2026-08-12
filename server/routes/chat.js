@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import express from 'express';
 import { getDatabase } from '../database/init.js';
 import { verifyToken } from './auth.js';

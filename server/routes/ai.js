@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import express from 'express';
 import { AIAssistant } from '../services/aiAssistant.js';
 import { getDatabase } from '../database/init.js';

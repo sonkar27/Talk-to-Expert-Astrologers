@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
@@ -14,6 +15,31 @@ const Payment = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    const fetchBookingDetails = async () => {
+      try {
+        setLoading(true);
+        const response = await bookingsAPI.getAll();
+        const userBooking = response.bookings.find(b => b.id === parseInt(bookingId));
+
+        if (!userBooking) {
+          setError('Booking not found or access denied');
+          return;
+        }
+
+        if (userBooking.payment_status === 'paid') {
+          setError('This booking has already been paid');
+          return;
+        }
+
+        setBooking(userBooking);
+      } catch (error) {
+        console.error('Error fetching booking:', error);
+        setError('Failed to load booking details');
+      } finally {
+        setLoading(false);
+      }
+    };
+
     // Check if user is authenticated
     if (!authAPI.isAuthenticated()) {
       navigate('/login');
@@ -22,31 +48,6 @@ const Payment = () => {
 
     fetchBookingDetails();
   }, [bookingId, navigate]);
-
-  const fetchBookingDetails = async () => {
-    try {
-      setLoading(true);
-      const response = await bookingsAPI.getAll();
-      const userBooking = response.bookings.find(b => b.id === parseInt(bookingId));
-      
-      if (!userBooking) {
-        setError('Booking not found or access denied');
-        return;
-      }
-
-      if (userBooking.payment_status === 'paid') {
-        setError('This booking has already been paid');
-        return;
-      }
-
-      setBooking(userBooking);
-    } catch (error) {
-      console.error('Error fetching booking:', error);
-      setError('Failed to load booking details');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handlePaymentSuccess = () => {
     setPaymentSuccess(true);

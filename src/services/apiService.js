@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 const API_BASE_URL = 'http://localhost:3001/api';
 
 // Helper function for API calls
